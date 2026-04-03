@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Orqaga qaytish tugmasi -->
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm mb-4">
+                ← Orqaga
+            </a>
+
+            <div class="card shadow-sm border-0">
+                {% if post.photo %}
+                    <img src="{{ post.photo.url }}" class="card-img-top" alt="{{ post.title }}"
+                         style="max-height: 420px; object-fit: cover; border-radius: 8px 8px 0 0;">
+                {% endif %}
+
+                <div class="card-body p-4 p-lg-5">
+                    <h1 class="post-title mb-3">{{ post.title }}</h1>
+
+                    <div class="post-meta d-flex align-items-center gap-3 mb-4">
+                        {% if post.author %}
+                            <span><i class="bi bi-person-fill"></i> {{ post.author }}</span>
+                        {% endif %}
+                        {% if post.created_at %}
+                            <span><i class="bi bi-clock"></i> {{ post.created_at|date:"d M Y, H:i" }}</span>
+                        {% endif %}
+                    </div>
+
+                    <hr class="mb-4">
+
+                    <!-- To'liq matn -->
+                    <div class="post-content">
+                        {{ post.content|safe }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
