@@ -57,7 +57,7 @@ if [ ! -f "$PROJECT_DIR/.env" ]; then
     cat > "$PROJECT_DIR/.env" <<EOF
 SECRET_KEY=$SECRET
 DEBUG=False
-ALLOWED_HOSTS=$SERVER_IP,localhost,127.0.0.1
+ALLOWED_HOSTS=$SERVER_IP,localhost,127.0.0.1,hakimiya.uz,www.hakimiya.uz
 EOF
     echo ".env fayli yaratildi."
     echo "Server IP: $SERVER_IP"
